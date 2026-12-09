@@ -1,0 +1,25 @@
+# One command runs the whole app:  docker compose up --build
+# Then open http://localhost:3000
+services:
+  backend:
+    build: ./backend
+    environment:
+      LMS_DB_URL: jdbc:h2:file:/app/data/lms
+      LMS_H2_CONSOLE: "false"
+      LMS_SEED: "true"
+      TZ: Asia/Kolkata
+    volumes:
+      - lms-data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  lms-data:
