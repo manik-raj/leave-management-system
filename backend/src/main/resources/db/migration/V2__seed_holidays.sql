@@ -1,0 +1,20 @@
+-- Public holidays (excluded when counting leave days).
+INSERT INTO holiday (holiday_date, name) VALUES
+    ('2026-01-26', 'Republic Day'),
+    ('2026-03-04', 'Holi'),
+    ('2026-04-03', 'Good Friday'),
+    ('2026-05-01', 'Labour Day'),
+    ('2026-08-15', 'Independence Day'),
+    ('2026-10-02', 'Gandhi Jayanti'),
+    ('2026-10-20', 'Dussehra'),
+    ('2026-11-09', 'Diwali'),
+    ('2026-12-25', 'Christmas'),
+    ('2027-01-01', 'New Year''s Day'),
+    ('2027-01-26', 'Republic Day'),
+    ('2027-03-22', 'Holi'),
+    ('2027-03-26', 'Good Friday'),
+    ('2027-05-01', 'Labour Day'),
+    ('2027-08-15', 'Independence Day'),
+    ('2027-10-02', 'Gandhi Jayanti'),
+    ('2027-10-29', 'Diwali'),
+    ('2027-12-25', 'Christmas');

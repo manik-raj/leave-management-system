@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: leave-management-system
+  datasource:
+    # File based H2 so data survives restarts. Override with LMS_DB_URL (e.g. in Docker).
+    url: ${LMS_DB_URL:jdbc:h2:file:./data/lms;AUTO_SERVER=TRUE}
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false            # avoid lazy-loading in the web layer (N+1 / long DB connections)
+    hibernate:
+      ddl-auto: validate           # schema is owned by Flyway; Hibernate only validates it
+    properties:
+      hibernate:
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+  flyway:
+    enabled: true
+  h2:
+    console:
+      enabled: ${LMS_H2_CONSOLE:true}
+      path: /h2-console
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: LMS_SESSION
+        http-only: true            # JS cannot read the session cookie (XSS protection)
+        same-site: lax             # cookie not sent on cross-site POSTs (CSRF defence in depth)
+        secure: ${LMS_SECURE_COOKIE:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  seed:
+    enabled: ${LMS_SEED:true}
+  security:
+    max-failed-attempts: 5
+    lock-duration-minutes: 15
+  accrual:
+    cron: "0 5 0 1 * *"            # 00:05 on the 1st of every month
+    zone: Asia/Kolkata
+
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
