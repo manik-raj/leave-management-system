@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:lms-test;DB_CLOSE_DELAY=-1
+  h2:
+    console:
+      enabled: false
+
+app:
+  seed:
+    enabled: false
+  accrual:
+    catch-up-on-startup: false
